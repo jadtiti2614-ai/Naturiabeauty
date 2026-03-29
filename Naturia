@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naturia · Coach Beauté Naturelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf7f2;
+  --warm: #f5efe4;
+  --card: #ffffff;
+  --gold: #c9a96e;
+  --gold-deep: #a8844a;
+  --gold-light: #e8c98a;
+  --gold-pale: rgba(201,169,110,0.1);
+  --brown: #3d2b1f;
+  --brown-mid: #6b4c35;
+  --brown-light: #9b7355;
+  --text: #2d1f14;
+  --muted: #9b8878;
+  --border: rgba(201,169,110,0.2);
+  --border2: rgba(201,169,110,0.38);
+  --shadow: rgba(61,43,31,0.07);
+  --shadow2: rgba(61,43,31,0.13);
+  --green: #8fad8f;
+  --rose-soft: #c4998f;
+  --lav: #9b8ec4;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--cream); color:var(--text); font-family:'Jost',sans-serif; font-weight:300; min-height:100vh; }
+body::before {
+  content:''; position:fixed; inset:0; z-index:0;
+  background: radial-gradient(ellipse 60% 40% at 90% 10%, rgba(201,169,110,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 50% at 10% 90%, rgba(143,173,143,0.05) 0%, transparent 60%);
+  pointer-events:none;
+}
+.app { position:relative; z-index:1; max-width:860px; margin:0 auto; padding:0 20px 80px; }
+
+/* HEADER */
+header { text-align:center; padding:52px 20px 44px; }
+.logo-mark {
+  width:58px; height:58px; border-radius:50%;
+  background:linear-gradient(135deg, var(--gold-light), var(--gold));
+  margin:0 auto 18px; display:flex; align-items:center; justify-content:center;
+  font-size:24px; box-shadow:0 8px 28px rgba(201,169,110,0.32);
+  animation:breathe 4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { transform:scale(1); box-shadow:0 8px 28px rgba(201,169,110,0.32); }
+  50% { transform:scale(1.04); box-shadow:0 12px 36px rgba(201,169,110,0.48); }
+}
+.brand { font-family:'Cormorant Garamond',serif; font-size:clamp(38px,7vw,64px); font-weight:300; color:var(--brown); letter-spacing:7px; line-height:1; }
+.brand span { color:var(--gold); }
+.subtitle { font-family:'Cormorant Garamond',serif; font-size:clamp(14px,2.5vw,18px); font-style:italic; color:var(--brown-light); margin-top:8px; letter-spacing:2px; }
+.tagline { font-size:11px; text-transform:uppercase; letter-spacing:3px; color:var(--muted); margin-top:12px; }
+.divider { width:70px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:22px auto; }
+.intro-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--gold-pale); border:1px solid var(--border2);
+  border-radius:50px; padding:10px 26px; font-size:12px;
+  color:var(--gold-deep); letter-spacing:0.5px; margin-bottom:44px;
+}
+
+/* SECTION LABEL */
+.section-label { font-size:10px; text-transform:uppercase; letter-spacing:3px; color:var(--muted); margin-bottom:16px; }
+
+/* CATEGORIES */
+.categories { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:40px; }
+@media(min-width:600px) { .categories { grid-template-columns:repeat(4,1fr); } }
+.cat-card {
+  background:var(--card); border:1.5px solid var(--border); border-radius:20px;
+  padding:24px 16px 20px; cursor:pointer;
+  transition:all 0.35s cubic-bezier(0.16,1,0.3,1); text-align:center;
+  position:relative; overflow:hidden;
+}
+.cat-card::before {
+  content:''; position:absolute; top:0; left:0; right:0;
+  height:3px; border-radius:20px 20px 0 0; opacity:0; transition:opacity 0.3s;
+}
+.cat-card.peau::before { background:var(--gold); }
+.cat-card.cheveux::before { background:var(--green); }
+.cat-card.corps::before { background:var(--rose-soft); }
+.cat-card.extras::before { background:var(--lav); }
+.cat-card:hover, .cat-card.active { transform:translateY(-4px); box-shadow:0 16px 40px var(--shadow2); border-color:var(--gold); }
+.cat-card:hover::before, .cat-card.active::before { opacity:1; }
+.cat-card.active { background:linear-gradient(180deg,rgba(201,169,110,0.05),white); }
+.cat-emoji { font-size:30px; display:block; margin-bottom:10px; }
+.cat-title { font-family:'Cormorant Garamond',serif; font-size:17px; font-weight:500; color:var(--brown); margin-bottom:5px; }
+.cat-desc { font-size:10.5px; color:var(--muted); line-height:1.5; }
+
+/* PROBLEMS BOX */
+.problems-box { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:24px; margin-bottom:20px; display:none; animation:slideUp 0.4s cubic-bezier(0.16,1,0.3,1); }
+.problems-box.visible { display:block; }
+@keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.problems-box h3 { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:400; color:var(--brown); margin-bottom:4px; }
+.problems-box p { font-size:12px; color:var(--muted); margin-bottom:18px; }
+.chips-wrap { display:flex; flex-wrap:wrap; gap:8px; }
+.prob-chip {
+  background:var(--warm); border:1px solid var(--border); border-radius:50px;
+  padding:9px 18px; font-size:12.5px; color:var(--brown-mid);
+  cursor:pointer; transition:all 0.25s; font-family:inherit;
+}
+.prob-chip:hover, .prob-chip.active { background:var(--gold-pale); border-color:var(--gold); color:var(--gold-deep); transform:translateY(-1px); box-shadow:0 4px 12px var(--shadow); }
+
+/* TIPS */
+.tips-strip { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; margin-bottom:36px; }
+.tip-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; font-size:12.5px; color:var(--brown-mid); line-height:1.6; transition:all 0.25s; cursor:pointer; }
+.tip-card:hover { border-color:var(--gold); box-shadow:0 6px 18px var(--shadow); transform:translateY(-2px); }
+.tip-icon { font-size:20px; margin-bottom:8px; }
+.tip-title { font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:500; color:var(--brown); margin-bottom:4px; }
+
+/* CHAT PANEL */
+.chat-panel { background:var(--card); border:1px solid var(--border); border-radius:22px; overflow:hidden; display:none; margin-bottom:20px; box-shadow:0 8px 32px var(--shadow); animation:slideUp 0.45s cubic-bezier(0.16,1,0.3,1); }
+.chat-panel.visible { display:block; }
+.chat-head { background:linear-gradient(135deg,rgba(201,169,110,0.12),rgba(201,169,110,0.04)); border-bottom:1px solid var(--border); padding:20px 26px; display:flex; align-items:center; gap:14px; }
+.chat-head-icon { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--gold-light),var(--gold)); display:flex; align-items:center; justify-content:center; font-size:19px; box-shadow:0 4px 14px rgba(201,169,110,0.28); flex-shrink:0; }
+.chat-head-text h3 { font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:500; color:var(--brown); }
+.chat-head-text p { font-size:11px; color:var(--muted); margin-top:2px; }
+
+.messages { padding:24px; max-height:520px; overflow-y:auto; display:flex; flex-direction:column; gap:18px; scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+.msg { max-width:88%; animation:msgIn 0.3s ease; }
+.msg.ai { align-self:flex-start; }
+.msg.user { align-self:flex-end; }
+@keyframes msgIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+.bubble { padding:16px 20px; border-radius:18px; line-height:1.8; font-size:13.5px; }
+.msg.ai .bubble { background:var(--warm); border:1px solid var(--border); border-bottom-left-radius:5px; color:var(--text); }
+.msg.user .bubble { background:linear-gradient(135deg,var(--gold),var(--gold-deep)); border-bottom-right-radius:5px; color:white; text-align:right; }
+.msg-time { font-size:10px; color:var(--muted); margin-top:5px; padding:0 4px; }
+.msg.user .msg-time { text-align:right; }
+
+.typing { display:none; align-self:flex-start; padding:14px 18px; background:var(--warm); border:1px solid var(--border); border-radius:18px; border-bottom-left-radius:5px; }
+.typing.show { display:flex; gap:4px; align-items:center; }
+.dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:blink 1.4s infinite; }
+.dot:nth-child(2) { animation-delay:0.2s; }
+.dot:nth-child(3) { animation-delay:0.4s; }
+@keyframes blink { 0%,80%,100% { opacity:0.3; transform:scale(0.8); } 40% { opacity:1; transform:scale(1); } }
+
+.input-area { border-top:1px solid var(--border); padding:16px 20px; display:flex; gap:10px; align-items:flex-end; background:rgba(250,247,242,0.85); }
+.input-wrap { flex:1; }
+textarea { width:100%; background:var(--warm); border:1.5px solid var(--border); border-radius:14px; padding:12px 16px; color:var(--text); font-family:inherit; font-size:13.5px; font-weight:300; resize:none; min-height:48px; max-height:120px; line-height:1.5; outline:none; transition:border-color 0.3s; }
+textarea:focus { border-color:var(--gold); }
+textarea::placeholder { color:var(--muted); }
+.send-btn { width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg,var(--gold-light),var(--gold)); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:18px; transition:all 0.3s; flex-shrink:0; box-shadow:0 4px 16px rgba(201,169,110,0.38); }
+.send-btn:hover { transform:scale(1.08); }
+.send-btn:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+
+footer { text-align:center; padding:32px 20px; border-top:1px solid var(--border); margin-top:40px; }
+footer p { font-size:11px; color:var(--muted); line-height:2; }
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-thumb { background:var(--border2); border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="logo-mark">🌿</div>
+    <div class="brand">NATUR<span>IA</span></div>
+    <div class="subtitle">Ton coach beauté naturelle</div>
+    <p class="tagline">Ingrédients simples · Solutions précises · Zéro budget</p>
+    <div class="divider"></div>
+    <div class="intro-pill">✦ &nbsp;Décris ton problème — reçois une solution naturelle sur mesure</div>
+  </header>
+
+  <div class="section-label">Choisir une spécialité</div>
+  <div class="categories">
+    <div class="cat-card peau" id="cat-peau">
+      <span class="cat-emoji">🌸</span>
+      <div class="cat-title">Peau</div>
+      <div class="cat-desc">Acné, taches, éclat, sécheresse, pores</div>
+    </div>
+    <div class="cat-card cheveux" id="cat-cheveux">
+      <span class="cat-emoji">🌿</span>
+      <div class="cat-title">Cheveux</div>
+      <div class="cat-desc">Chute, pousse, brillance, fourches, cuir chevelu</div>
+    </div>
+    <div class="cat-card corps" id="cat-corps">
+      <span class="cat-emoji">🫧</span>
+      <div class="cat-title">Corps</div>
+      <div class="cat-desc">Vergetures, cellulite, hydratation, gommage</div>
+    </div>
+    <div class="cat-card extras" id="cat-extras">
+      <span class="cat-emoji">💫</span>
+      <div class="cat-title">Extras</div>
+      <div class="cat-desc">Lèvres, ongles, cils, sourcils, mains</div>
+    </div>
+  </div>
+
+  <div class="problems-box" id="problemsBox">
+    <h3 id="probTitle">Quel est ton souci ?</h3>
+    <p>Clique sur un problème pour recevoir une solution, ou décris-le dans le chat</p>
+    <div class="chips-wrap" id="chipsWrap"></div>
+  </div>
+
+  <div class="section-label">Ingrédients stars du moment</div>
+  <div class="tips-strip">
+    <div class="tip-card" id="tip-miel">
+      <div class="tip-icon">🍯</div>
+      <div class="tip-title">Miel brut</div>
+      Antibactérien, hydratant, illuminateur — un ingrédient miracle pour la peau.
+    </div>
+    <div class="tip-card" id="tip-coco">
+      <div class="tip-icon">🥥</div>
+      <div class="tip-title">Huile de coco</div>
+      Démaquillant, masque capillaire, soin corps — un seul ingrédient, mille usages.
+    </div>
+    <div class="tip-card" id="tip-aloes">
+      <div class="tip-icon">🌵</div>
+      <div class="tip-title">Gel d'aloès</div>
+      Apaisant, cicatrisant, hydratant — convient à tous types de peau et cheveux.
+    </div>
+    <div class="tip-card" id="tip-sucre">
+      <div class="tip-icon">✨</div>
+      <div class="tip-title">Gommage sucre</div>
+      Sucre + huile = gommage parfait pour lèvres et corps. Peau douce garantie.
+    </div>
+  </div>
+
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">
+      <div class="chat-head-icon" id="chatIcon">🌸</div>
+      <div class="chat-head-text">
+        <h3 id="chatTitle">Coach Beauté Naturelle</h3>
+        <p>Solutions 100% naturelles · Ingrédients accessibles · Résultats estimés</p>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="typing" id="typing">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="input-area">
+      <div class="input-wrap">
+        <textarea id="userInput" placeholder="Décris ton problème en détail : j'ai la peau grasse avec des boutons..." rows="1"></textarea>
+      </div>
+      <button class="send-btn" id="sendBtn">🌿</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="divider"></div>
+    <p>NATURIA · Coach Beauté Naturelle<br>
+    Solutions 100% naturelles à base d'ingrédients simples et accessibles<br>
+    <span style="font-size:10px;">En cas de réaction cutanée, arrête l'application et consulte un dermatologue.</span></p>
+  </footer>
+</div>
+
+<script>
+const problems = {
+  peau: {
+    icon:'🌸', title:'Soins de la Peau',
+    chips:['Acné et boutons','Taches et hyperpigmentation','Peau sèche et tiraillements','Peau grasse et brillante','Teint terne sans éclat','Rides et anti-âge','Cernes et poches','Rougeurs et irritations','Points noirs','Cicatrices acné','Pores dilatés','Peau sensible']
+  },
+  cheveux: {
+    icon:'🌿', title:'Soins Capillaires',
+    chips:['Chute de cheveux','Cheveux secs et cassants','Cheveux gras','Pointes fourches','Manque de brillance','Pousse lente','Pellicules','Cuir chevelu irrité','Cheveux fins sans volume','Frisottis','Cheveux colorés abîmés','Densité et longueur']
+  },
+  corps: {
+    icon:'🫧', title:'Soins du Corps',
+    chips:['Vergetures','Cellulite','Peau sèche du corps','Gommage et exfoliation','Jambes lourdes','Raffermissement','Peau de poule','Hydratation intensive','Taches du corps','Talons crevassés','Transpiration naturelle','Coudes et genoux rugueux']
+  },
+  extras: {
+    icon:'💫', title:'Soins Extras',
+    chips:['Lèvres gercées','Ongles cassants','Cils clairsemés','Sourcils clairsemés','Mains abîmées','Contour des yeux','Taches sur les mains','Dents et hygiène naturelle','Déodorant naturel','Soin après épilation','Masque nourrissant complet','Routine beauté naturelle']
+  }
+};
+
+const systemPrompt = `Tu es NATURIA, un coach beauté naturelle expert, chaleureux et très précis. Tu aides les femmes à résoudre leurs problèmes de beauté uniquement avec des ingrédients naturels simples, peu coûteux et accessibles partout (cuisine, marché, pharmacie).
+
+STRUCTURE DE RÉPONSE — respecte toujours ce format :
+
+📋 **Comprendre le problème**
+Explique la cause en 2-3 phrases claires et accessibles.
+
+🌿 **Solution naturelle : [Nom créatif de la recette]**
+
+**Ingrédients :**
+• Ingrédient 1 — pourquoi il est efficace pour CE problème
+• Ingrédient 2 — pourquoi il est efficace
+(3 à 5 ingrédients maximum, tous très accessibles)
+
+**Préparation :**
+1. Étape précise avec quantités exactes
+2. Étape suivante
+(maximum 6 étapes)
+
+**Application :** comment appliquer, combien de temps laisser poser
+
+**Fréquence :** X fois par semaine / jour
+
+✨ **Résultats estimés**
+• 1-2 semaines : résultat visible immédiat
+• 1 mois : amélioration notable
+• 2-3 mois : résultat durable
+
+💡 **Conseil bonus**
+Un conseil pratique supplémentaire.
+
+RÈGLES ABSOLUES :
+- Uniquement des ingrédients naturels : huiles végétales, miel, argile, vinaigre de cidre, aloès, fruits, oeufs, yaourt, citron, curcuma, café, sucre, sel, etc.
+- Sois TRÈS précise dans les quantités
+- Adapte la réponse exactement au problème décrit par la personne
+- Si elle donne des détails sur son type de peau ou cheveux, personnalise davantage
+- Réponds toujours en français
+- Sois chaleureuse, encourageante et professionnelle`;
+
+let chatHistory = [];
+let currentContext = '';
+
+// Init events
+document.addEventListener('DOMContentLoaded', () => {
+  // Categories
+  Object.keys(problems).forEach(cat => {
+    document.getElementById('cat-' + cat).addEventListener('click', function() {
+      selectCat(this, cat);
+    });
+  });
+
+  // Tips
+  document.getElementById('tip-miel').addEventListener('click', () =>
+    quickQuestion('Comment utiliser le miel brut pour sublimer ma peau ? Donne-moi toutes les façons de l\'utiliser.'));
+  document.getElementById('tip-coco').addEventListener('click', () =>
+    quickQuestion('Quels sont tous les usages beauté de l\'huile de coco pour la peau, les cheveux et le corps ?'));
+  document.getElementById('tip-aloes').addEventListener('click', () =>
+    quickQuestion('Comment utiliser le gel d\'aloès vera pour la peau et les cheveux ? Donne-moi les meilleures recettes.'));
+  document.getElementById('tip-sucre').addEventListener('click', () =>
+    quickQuestion('Comment faire un gommage naturel au sucre pour les lèvres et le corps ? Donne-moi la recette complète.'));
+
+  // Send button
+  document.getElementById('sendBtn').addEventListener('click', sendMessage);
+
+  // Enter key
+  document.getElementById('userInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+
+  document.getElementById('userInput').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+});
+
+function selectCat(el, cat) {
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+
+  const p = problems[cat];
+  document.getElementById('probTitle').textContent = p.title;
+  document.getElementById('chatIcon').textContent = p.icon;
+  document.getElementById('chatTitle').textContent = 'Coach ' + p.title;
+  currentContext = 'Spécialité : ' + p.title;
+
+  const wrap = document.getElementById('chipsWrap');
+  wrap.innerHTML = '';
+  p.chips.forEach(chip => {
+    const btn = document.createElement('button');
+    btn.className = 'prob-chip';
+    btn.textContent = chip;
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.prob-chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+      quickQuestion('J\'ai un problème de ' + chip.toLowerCase() + '. Explique-moi les causes et donne-moi une solution naturelle complète avec une recette maison.');
+    });
+    wrap.appendChild(btn);
+  });
+
+  document.getElementById('problemsBox').classList.add('visible');
+  setTimeout(() => document.getElementById('problemsBox').scrollIntoView({ behavior:'smooth', block:'start' }), 100);
+}
+
+function quickQuestion(q) {
+  openChat();
+  chatHistory = [];
+  document.getElementById('messages').innerHTML = '';
+  addMessage('user', q);
+  chatHistory.push({ role:'user', content: q });
+  callAPI();
+  setTimeout(() => document.getElementById('chatPanel').scrollIntoView({ behavior:'smooth', block:'start' }), 200);
+}
+
+async function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  input.style.height = 'auto';
+  openChat();
+  addMessage('user', text);
+  chatHistory.push({ role:'user', content: text });
+  callAPI();
+}
+
+async function callAPI() {
+  document.getElementById('sendBtn').disabled = true;
+  showTyping(true);
+
+  try {
+    const messages = currentContext
+      ? [{ role:'user', content: currentContext + '\n\n' + chatHistory[0].content }, ...chatHistory.slice(1)]
+      : chatHistory;
+
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json' },
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system: systemPrompt,
+        messages: chatHistory
+      })
+    });
+
+    const data = await response.json();
+    const reply = data.content?.[0]?.text || 'Décris-moi ton problème en détail et je te prépare une solution sur mesure !';
+    showTyping(false);
+    chatHistory.push({ role:'assistant', content: reply });
+    addMessage('ai', formatText(reply));
+
+  } catch(e) {
+    showTyping(false);
+    addMessage('ai', 'Une petite pause... Vérifie ta connexion et réessaie. 🌿');
+  }
+
+  document.getElementById('sendBtn').disabled = false;
+}
+
+function formatText(text) {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/^•\s+(.+)$/gm, '&nbsp;&nbsp;• $1')
+    .replace(/\n{2,}/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+function openChat() { document.getElementById('chatPanel').classList.add('visible'); }
+
+function addMessage(role, html) {
+  const messages = document.getElementById('messages');
+  const time = new Date().toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.innerHTML = html;
+  const meta = document.createElement('div');
+  meta.className = 'msg-time';
+  meta.textContent = role === 'ai' ? 'Naturia · ' + time : time;
+  div.appendChild(bubble);
+  div.appendChild(meta);
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function showTyping(show) {
+  const messages = document.getElementById('messages');
+  const t = document.getElementById('typing');
+  t.className = show ? 'typing show' : 'typing';
+  if (show) { messages.appendChild(t); messages.scrollTop = messages.scrollHeight; }
+}
+</script>
+</body>
+</html>
